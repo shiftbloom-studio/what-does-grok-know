@@ -92,7 +92,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   operatingSystem: "Any",
                   browserRequirements: "Requires WebGL, Web Workers and IndexedDB",
                   isAccessibleForFree: true,
-                  license: "https://www.gnu.org/licenses/agpl-3.0.html",
+                  license: "https://opensource.org/licenses/MIT",
                   sameAs: [siteConfig.github],
                   offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
                   publisher: { "@id": "https://shiftbloom.studio/#org" },

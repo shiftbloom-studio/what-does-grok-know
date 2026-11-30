@@ -35,6 +35,6 @@ export const faqs = [
   },
   {
     q: "Can I see the code?",
-    a: `Yes, it is open source under the AGPL-3.0 at ${siteConfig.github.replace("https://", "")}.`,
+    a: `Yes, it is open source under the MIT License at ${siteConfig.github.replace("https://", "")}.`,
   },
 ];

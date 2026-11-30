@@ -55,4 +55,4 @@ You're welcome to use AI assistants, the same way you'd use an editor or a linte
 
 Issues, comments and pull requests that an agent wrote and posted on its own, with nobody actually involved, will be closed. This isn't about the tool. We'd like to get to know the people who work on this project.
 
-By contributing, you agree that your contributions are licensed under the GNU Affero General Public License v3.0 or later (AGPL-3.0-or-later).
+By contributing, you agree that your contributions are licensed under the MIT License.

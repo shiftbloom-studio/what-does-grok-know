@@ -178,7 +178,7 @@ export default function LandingPage() {
               ["0", "uploads"],
               ["200 MB", "max export size"],
               ["6", "ways to look at it"],
-              ["AGPL-3.0", "open source"],
+              ["MIT", "open source"],
             ].map(([value, label]) => (
               <div key={label}>
                 <dt className="font-mono text-lg text-brand-text">{value}</dt>
