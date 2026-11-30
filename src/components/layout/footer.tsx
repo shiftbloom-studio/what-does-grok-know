@@ -55,7 +55,7 @@ export function Footer() {
             </a>
           ))}
           <a href={siteConfig.github} className="text-brand-muted hover:text-brand-text">
-            Source code (AGPL-3.0)
+            Source code (MIT)
           </a>
         </nav>
       </div>

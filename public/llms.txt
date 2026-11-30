@@ -17,4 +17,4 @@
 
 - [Privacy policy](https://what-does-grok-know.shiftbloom.studio/privacy) ([Deutsch](https://what-does-grok-know.shiftbloom.studio/datenschutz))
 - [Imprint](https://what-does-grok-know.shiftbloom.studio/imprint) ([Deutsch](https://what-does-grok-know.shiftbloom.studio/impressum))
-- [Source code on GitHub](https://github.com/shiftbloom-studio/what-does-grok-know), AGPL-3.0-or-later
+- [Source code on GitHub](https://github.com/shiftbloom-studio/what-does-grok-know), MIT

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // The shiftbloom bloom, exactly as shiftbloom.studio draws it (brand book v2, "The Mark").
 // viewBox 0 0 200 200, four interleaved petal rings + seed. Gradient only inside the mark.
 // Sizes >= 32px use the gradient; below that (favicons) use the solid variant.

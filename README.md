@@ -101,6 +101,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Security issues go through [SECURITY.md]
 
 ## License
 
-[AGPL-3.0-or-later](LICENSE). If you run a modified version for others, you have to offer them its source code. The footer of the app links to this repository for that reason.
+[MIT](LICENSE). If you run a modified version for others, you have to offer them its source code. The footer of the app links to this repository for that reason.
 
 Made by [shiftbloom studio](https://shiftbloom.studio).
