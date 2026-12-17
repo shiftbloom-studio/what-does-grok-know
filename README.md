@@ -42,7 +42,7 @@ Next.js 16 (static export), React 19, Tailwind CSS 4, Three.js with react-three-
 
 ## Development
 
-Requires Node.js 22 or newer (CI and Cloudflare builds use Node 26, see `.node-version`).
+Requires Node.js 26 or newer (`engines` in `package.json`; CI and Cloudflare builds use `.node-version`).
 
 ```sh
 npm install
@@ -51,6 +51,7 @@ npm test
 npm run lint
 npm run type-check
 npm run build        # static site in out/
+npm run lint:fix     # Biome autofix (also: npm run format)
 ```
 
 `npm run preview` builds the site and serves it through the Worker with `wrangler dev` on http://localhost:8787, including the legal pages and the font proxy. Copy `.dev.vars.example` to `.dev.vars` first.
