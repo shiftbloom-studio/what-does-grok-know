@@ -9,7 +9,7 @@
 
 ## How to use it
 
-- [Get your Grok export](https://what-does-grok-know.shiftbloom.studio/how-to): request your data at accounts.x.ai (or via the X archive), load the ZIP (or the conversations JSON from it) on the start page.
+- [Get your Grok export](https://what-does-grok-know.shiftbloom.studio/how-to): request your data at accounts.x.ai, load the ZIP (or the conversations JSON from it) on the start page.
 - [FAQ](https://what-does-grok-know.shiftbloom.studio/faq)
 - [Verify that nothing is uploaded](https://what-does-grok-know.shiftbloom.studio/privacy-info)
 

@@ -25,7 +25,7 @@ Live at [what-does-grok-know.shiftbloom.studio](https://what-does-grok-know.shif
 
 ## Getting your export
 
-Request your data at [accounts.x.ai](https://accounts.x.ai) (or through the X archive if you only used Grok inside X), and load the ZIP as it is. The JSON file with your conversations works on its own too. The in-app help page has the details.
+Request your data at [accounts.x.ai](https://accounts.x.ai), and load the ZIP as it is. The JSON file with your conversations works on its own too. The archive from X itself has a different format and does not load. The in-app help page has the details.
 
 ## How it works
 

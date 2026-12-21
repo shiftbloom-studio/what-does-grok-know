@@ -30,8 +30,8 @@ export default function HowToPage() {
           you an email with a link once the archive is ready.
         </p>
         <p>
-          If you only ever used Grok inside X, the X archive (Settings, Your account, Download an
-          archive of your data) is the other route. It can take 24 to 48 hours.
+          The app only reads this export. The archive you can download from X itself has a different
+          format and will not load, even if you only ever used Grok inside X.
         </p>
       </InfoSection>
 
