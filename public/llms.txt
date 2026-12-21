@@ -5,11 +5,11 @@
 - Made by shiftbloom studio (https://shiftbloom.studio). Not affiliated with xAI or X.
 - No account, no cookies, no tracking. "Delete data" in the app wipes everything stored locally.
 - Topics come from TF-IDF clustering and sentiment from word lists. No AI model or API reads the chats.
-- Works in current Chrome, Edge, Firefox and Safari. The 3D view needs WebGL. Exports up to 200 MB.
+- Works in current Chrome, Edge, Firefox and Safari. The 3D view needs WebGL. Up to 200 MB of conversations, counted after unpacking.
 
 ## How to use it
 
-- [Get your Grok export](https://what-does-grok-know.shiftbloom.studio/how-to): request your data at accounts.x.ai (or via the X archive), unzip it, load the conversations JSON on the start page.
+- [Get your Grok export](https://what-does-grok-know.shiftbloom.studio/how-to): request your data at accounts.x.ai (or via the X archive), load the ZIP (or the conversations JSON from it) on the start page.
 - [FAQ](https://what-does-grok-know.shiftbloom.studio/faq)
 - [Verify that nothing is uploaded](https://what-does-grok-know.shiftbloom.studio/privacy-info)
 

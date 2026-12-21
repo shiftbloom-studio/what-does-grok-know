@@ -15,7 +15,7 @@ export const faqs = [
   },
   {
     q: "Which file do I need?",
-    a: "The JSON file from your xAI data export that contains your conversations. The help page explains where to request it.",
+    a: "The ZIP from your xAI data export, just as you downloaded it. If it is already unpacked, take the JSON file that contains your conversations. The help page explains where to request it.",
   },
   {
     q: "How do I delete everything?",

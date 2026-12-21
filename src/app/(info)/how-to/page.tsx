@@ -5,7 +5,7 @@ import { Code, InfoPage, InfoSection, SeedList } from "@/components/shared/info-
 export const metadata: Metadata = {
   alternates: { canonical: "/how-to" },
   title: "Get your Grok export",
-  description: "Where to request your Grok data from xAI and which file to load into the app.",
+  description: "Where to request your Grok data from xAI and how to load it into the app.",
 };
 
 export default function HowToPage() {
@@ -35,11 +35,16 @@ export default function HowToPage() {
         </p>
       </InfoSection>
 
-      <InfoSection title="2. Find the conversations file">
+      <InfoSection title="2. Leave the ZIP as it is">
         <p>
-          Unzip the archive. The file you want is a JSON file with your conversations and their
-          responses in it, often named <Code>grok-chats.json</Code> or similar. If you are not sure,
-          it is almost always the largest <Code>.json</Code> file in the folder.
+          The archive is a ZIP file and you can load it without unpacking. The app finds your
+          conversations inside and skips everything else.
+        </p>
+        <p>
+          Some browsers, Safari on a Mac for example, unpack downloads on their own. In that case
+          load the conversations file from the folder. It is a JSON file with your conversations and
+          their responses in it, often named <Code>grok-chats.json</Code> or similar. If you are not
+          sure, it is almost always the largest <Code>.json</Code> file in the folder.
         </p>
       </InfoSection>
 
@@ -49,12 +54,12 @@ export default function HowToPage() {
           <Link href="/" className="link-seed">
             start page
           </Link>{" "}
-          and drop the file onto the box, or click the box and pick it. Your browser reads the file
+          and drop the ZIP onto the box, or click the box and pick it. Your browser reads the file
           in a background thread, stores the result on this device and opens the brain view.
         </p>
         <SeedList
           items={[
-            "Files up to 200 MB work. Larger exports may run out of memory on phones.",
+            "Up to 200 MB of conversations work, counted after unpacking. The ZIP itself may be larger if it has pictures in it. Big exports may run out of memory on phones.",
             "Nothing is uploaded. You can switch off Wi-Fi after the page has loaded and it still works.",
             "Loading another export replaces the one stored before.",
           ]}

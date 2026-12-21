@@ -16,7 +16,7 @@ Cloudflare Worker with static assets. Node 26+ (`.node-version`, `engines`).
   `src/app/(info)/` faq, how-to, privacy-info.
 - `src/components/` per-view components. `src/config/` site and FAQ config.
 - `src/lib/workers/` `parse-worker.ts`, `analysis-worker.ts`, `search-worker.ts`;
-  `src/lib/storage/` Dexie schema and queries (`GrokBrainDB`); `src/lib/analysis`,
+  `src/lib/upload/` ZIP reader; `src/lib/storage/` Dexie schema and queries (`GrokBrainDB`); `src/lib/analysis`,
   `visualization`, `demo`, `context`, `hooks`, `types`, `utils`.
 - `worker/` Cloudflare Worker in front of the static files: legal pages (`legal.ts`), font proxy,
   security headers. `public/_headers` carries the same headers for static files.
