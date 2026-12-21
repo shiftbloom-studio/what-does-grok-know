@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import { MAX_EXPORT_SIZE, readZipExport, ZipExportError } from "@/lib/upload/read-zip-export";
 import { cn } from "@/lib/utils/format-utils";
 
 interface UploadZoneProps {
@@ -8,23 +9,42 @@ interface UploadZoneProps {
   className?: string;
 }
 
-const MAX_FILE_SIZE = 200 * 1024 * 1024; // 200 MB
-
 export function UploadZone({ onFileLoaded, className }: UploadZoneProps) {
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [unpacking, setUnpacking] = useState(false);
+  const unpackingRef = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const processFile = useCallback(
-    (file: File) => {
+    async (file: File) => {
+      if (unpackingRef.current) return;
       setError(null);
 
-      if (!file.name.endsWith(".json")) {
-        setError("Please upload a .json file.");
+      const name = file.name.toLowerCase();
+
+      if (name.endsWith(".zip")) {
+        unpackingRef.current = true;
+        setUnpacking(true);
+        try {
+          onFileLoaded(await readZipExport(file));
+        } catch (err) {
+          setError(
+            err instanceof ZipExportError ? err.message : "Failed to read file. Please try again.",
+          );
+        } finally {
+          unpackingRef.current = false;
+          setUnpacking(false);
+        }
         return;
       }
 
-      if (file.size > MAX_FILE_SIZE) {
+      if (!name.endsWith(".json")) {
+        setError("Please upload the .zip from xAI or the .json file inside it.");
+        return;
+      }
+
+      if (file.size > MAX_EXPORT_SIZE) {
         setError("File exceeds 200 MB limit.");
         return;
       }
@@ -70,6 +90,8 @@ export function UploadZone({ onFileLoaded, className }: UploadZoneProps) {
   const handleChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {
       const file = e.target.files?.[0];
+      // Lets the same file name be picked again after an error.
+      e.target.value = "";
       if (file) processFile(file);
     },
     [processFile],
@@ -85,6 +107,7 @@ export function UploadZone({ onFileLoaded, className }: UploadZoneProps) {
         if (e.key === "Enter" || e.key === " ") inputRef.current?.click();
       }}
       role="button"
+      aria-busy={unpacking}
       tabIndex={0}
       className={cn(
         "relative flex flex-col items-center justify-center gap-4 p-12 rounded-2xl border-2 border-dashed cursor-pointer transition-colors duration-200",
@@ -114,13 +137,25 @@ export function UploadZone({ onFileLoaded, className }: UploadZoneProps) {
       <div className="text-center">
         <p className="text-lg font-medium text-brand-text">Drop your Grok export here</p>
         <p className="text-sm text-brand-muted mt-1">
-          The .json file, up to 200 MB. Or click to pick it.
+          {unpacking
+            ? "Looking for your conversations in the ZIP..."
+            : "The ZIP from xAI as it is, or the .json file from it, up to 200 MB. Or click to pick it."}
         </p>
       </div>
 
-      {error && <p className="text-sm text-brand-root font-medium">{error}</p>}
+      {error && (
+        <p role="alert" className="text-center text-sm text-brand-root font-medium">
+          {error}
+        </p>
+      )}
 
-      <input ref={inputRef} type="file" accept=".json" onChange={handleChange} className="hidden" />
+      <input
+        ref={inputRef}
+        type="file"
+        accept=".zip,.json"
+        onChange={handleChange}
+        className="hidden"
+      />
     </div>
   );
 }

@@ -2,6 +2,11 @@
 
 All notable changes to this project are listed here.
 
+## Unreleased
+
+### Added
+- The ZIP from xAI can be loaded without unpacking it first.
+
 ## 0.1.1 - 2026-12-17
 
 ### Changed

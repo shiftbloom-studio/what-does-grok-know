@@ -11,17 +11,17 @@ describe("UploadZone", () => {
     expect(screen.getByText(/up to 200 MB/i)).toBeInTheDocument();
   });
 
-  it("has a hidden file input that accepts .json", () => {
+  it("has a hidden file input that accepts .zip and .json", () => {
     const onFileLoaded = vi.fn();
     const { container } = render(<UploadZone onFileLoaded={onFileLoaded} />);
 
     const input = container.querySelector('input[type="file"]') as HTMLInputElement;
     expect(input).toBeTruthy();
-    expect(input.accept).toBe(".json");
+    expect(input.accept).toBe(".zip,.json");
     expect(input.className).toContain("hidden");
   });
 
-  it("shows error for non-json files", () => {
+  it("shows error for other files", () => {
     const onFileLoaded = vi.fn();
     const { container } = render(<UploadZone onFileLoaded={onFileLoaded} />);
 
@@ -30,7 +30,7 @@ describe("UploadZone", () => {
 
     fireEvent.change(input, { target: { files: [file] } });
 
-    expect(screen.getByText(/please upload a .json file/i)).toBeInTheDocument();
+    expect(screen.getByText(/please upload the .zip/i)).toBeInTheDocument();
     expect(onFileLoaded).not.toHaveBeenCalled();
   });
 
