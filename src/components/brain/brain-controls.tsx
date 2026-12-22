@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils/format-utils";
 interface BrainControlsProps {
   colorMode: ColorMode;
   onColorModeChange: (mode: ColorMode) => void;
+  onSaveImage: () => void;
 }
 
 const modes: { value: ColorMode; label: string }[] = [
@@ -16,9 +17,9 @@ const modes: { value: ColorMode; label: string }[] = [
   { value: "activity", label: "Activity" },
 ];
 
-export function BrainControls({ colorMode, onColorModeChange }: BrainControlsProps) {
+export function BrainControls({ colorMode, onColorModeChange, onSaveImage }: BrainControlsProps) {
   return (
-    <div className="absolute bottom-6 left-6 z-10 flex gap-2 p-2 rounded-xl bg-brand-deep/80 backdrop-blur-md border border-white/10 shadow-xl">
+    <div className="absolute bottom-6 left-6 z-10 flex max-w-[calc(100%-3rem)] flex-wrap gap-2 p-2 rounded-xl bg-brand-deep/80 backdrop-blur-md border border-white/10 shadow-xl">
       {modes.map(({ value, label }) => (
         <button
           key={value}
@@ -34,6 +35,13 @@ export function BrainControls({ colorMode, onColorModeChange }: BrainControlsPro
           {label}
         </button>
       ))}
+      <button
+        type="button"
+        onClick={onSaveImage}
+        className="px-3 py-1.5 text-xs font-medium rounded-lg text-white underline underline-offset-4 decoration-white/40 hover:decoration-white"
+      >
+        Save image
+      </button>
     </div>
   );
 }

@@ -1,17 +1,20 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BrainControls } from "@/components/brain/brain-controls";
 import { BrainLegend } from "@/components/brain/brain-legend";
 import BrainScene from "@/components/brain/brain-scene";
+import type { CaptureMap } from "@/components/brain/map-capture";
 import { NodeTooltip } from "@/components/brain/node-tooltip";
+import { SaveImageDialog } from "@/components/brain/save-image-dialog";
 import { Progress } from "@/components/ui/progress";
 import { useAnalysisContext } from "@/lib/context/analysis-provider";
 import { getAllConversations } from "@/lib/storage/db-queries";
 import type { ParsedConversation } from "@/lib/types/grok-data";
 import type { BrainGraph, ColorMode } from "@/lib/types/visualization";
 import { buildBrainGraph } from "@/lib/visualization/cluster-builder";
+import { getCardStats, type MapCapture } from "@/lib/visualization/share-card";
 
 interface HoveredNode {
   id: string;
@@ -26,6 +29,8 @@ export default function BrainPage() {
   const [conversations, setConversations] = useState<ParsedConversation[]>([]);
   const [colorMode, setColorMode] = useState<ColorMode>("topic");
   const [hoveredNode, setHoveredNode] = useState<HoveredNode | null>(null);
+  const captureRef = useRef<CaptureMap | null>(null);
+  const [capture, setCapture] = useState<MapCapture | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -57,6 +62,8 @@ export default function BrainPage() {
       end: sorted[sorted.length - 1].toLocaleDateString(),
     };
   }, [conversations]);
+
+  const cardStats = useMemo(() => getCardStats(graph, conversations), [graph, conversations]);
 
   const nodeMap = useMemo(() => {
     const map = new Map<string, (typeof graph.nodes)[number]>();
@@ -129,9 +136,23 @@ export default function BrainPage() {
         colorMode={colorMode}
         onNodeClick={handleNodeClick}
         onNodeHover={handleNodeHover}
+        captureRef={captureRef}
       />
 
-      <BrainControls colorMode={colorMode} onColorModeChange={setColorMode} />
+      <BrainControls
+        colorMode={colorMode}
+        onColorModeChange={setColorMode}
+        onSaveImage={() => setCapture(captureRef.current?.() ?? null)}
+      />
+
+      {capture && (
+        <SaveImageDialog
+          capture={capture}
+          stats={cardStats}
+          topicColors={colorMode === "topic"}
+          onClose={() => setCapture(null)}
+        />
+      )}
 
       <BrainLegend colorMode={colorMode} clusters={graph.clusters} dateRange={dateRange} />
 

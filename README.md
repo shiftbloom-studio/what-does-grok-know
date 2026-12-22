@@ -12,7 +12,7 @@ Live at [what-does-grok-know.shiftbloom.studio](https://what-does-grok-know.shif
 
 | View | What it shows |
 | --- | --- |
-| Brain | 3D map of all conversations, colored by topic, mood, date, model or activity. Click a point to open the chat. |
+| Brain | 3D map of all conversations, colored by topic, mood, date, model or activity. Click a point to open the chat, or save the current angle as a 1200×630 PNG. Topic names can be hidden, conversation titles are off by default. |
 | Timeline | Activity heatmap by day and a month-by-month list. |
 | Topics | Topic clusters from TF-IDF keywords, with the conversations in each. |
 | Insights | Hours and weekdays you write, models used, vocabulary, questions vs. statements, mood over time. |
@@ -20,6 +20,8 @@ Live at [what-does-grok-know.shiftbloom.studio](https://what-does-grok-know.shif
 | Search | Full-text search over every message. |
 
 ![Brain view](docs/screenshots/brain.png)
+
+![The brain view saved as an image, with the demo account](docs/screenshots/saved-map.png)
 
 ![Insights](docs/screenshots/insights.png)
 
