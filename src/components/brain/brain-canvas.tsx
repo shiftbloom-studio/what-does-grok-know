@@ -2,8 +2,10 @@
 
 import { OrbitControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
+import type { RefObject } from "react";
 import type { BrainGraph, ColorMode } from "@/lib/types/visualization";
 import { EdgeConnections } from "./edge-connections";
+import { type CaptureMap, MapCaptureSource } from "./map-capture";
 import { NeuralNetwork } from "./neural-network";
 import { ParticleField } from "./particle-field";
 
@@ -12,6 +14,7 @@ interface BrainCanvasProps {
   colorMode: ColorMode;
   onNodeClick: (conversationId: string) => void;
   onNodeHover?: (node: { id: string; title: string; x: number; y: number } | null) => void;
+  captureRef: RefObject<CaptureMap | null>;
 }
 
 export default function BrainCanvas({
@@ -19,6 +22,7 @@ export default function BrainCanvas({
   colorMode,
   onNodeClick,
   onNodeHover,
+  captureRef,
 }: BrainCanvasProps) {
   return (
     <Canvas
@@ -41,6 +45,7 @@ export default function BrainCanvas({
       />
       <EdgeConnections edges={graph.edges} nodes={graph.nodes} />
       <ParticleField />
+      <MapCaptureSource nodes={graph.nodes} captureRef={captureRef} />
 
       <OrbitControls
         enableDamping

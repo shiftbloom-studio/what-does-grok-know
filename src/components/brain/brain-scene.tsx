@@ -1,7 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import type { RefObject } from "react";
 import type { BrainGraph, ColorMode } from "@/lib/types/visualization";
+import type { CaptureMap } from "./map-capture";
 
 const BrainCanvas = dynamic(() => import("./brain-canvas"), { ssr: false });
 
@@ -10,6 +12,7 @@ interface BrainSceneProps {
   colorMode: ColorMode;
   onNodeClick: (conversationId: string) => void;
   onNodeHover?: (node: { id: string; title: string; x: number; y: number } | null) => void;
+  captureRef: RefObject<CaptureMap | null>;
 }
 
 export default function BrainScene({
@@ -17,6 +20,7 @@ export default function BrainScene({
   colorMode,
   onNodeClick,
   onNodeHover,
+  captureRef,
 }: BrainSceneProps) {
   return (
     <div className="relative w-full h-full min-h-[400px]">
@@ -33,6 +37,7 @@ export default function BrainScene({
           colorMode={colorMode}
           onNodeClick={onNodeClick}
           onNodeHover={onNodeHover}
+          captureRef={captureRef}
         />
       )}
     </div>
