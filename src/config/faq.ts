@@ -11,7 +11,7 @@ export const faqs = [
   },
   {
     q: "Is an AI model reading my chats?",
-    a: "No. The topics come from TF-IDF keyword clustering, the mood from a word list, the facts from pattern matching. All of it is ordinary code running in your tab, with no calls to an AI service.",
+    a: "No. The topics come from TF-IDF keyword clustering, the mood from a word list, the facts from pattern matching. All of it runs in your tab, with no calls to an AI service.",
   },
   {
     q: "Which file do I need?",
@@ -31,7 +31,7 @@ export const faqs = [
   },
   {
     q: "Is this made by xAI?",
-    a: "No. It is a free side project by shiftbloom studio and not affiliated with xAI or X. Grok is a trademark of its owner.",
+    a: "No. It is a free, open-source app by shiftbloom studio and not affiliated with xAI or X. Grok is a trademark of its owner.",
   },
   {
     q: "Can I see the code?",
