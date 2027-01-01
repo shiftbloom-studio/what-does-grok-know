@@ -59,7 +59,7 @@ export default function HowToPage() {
         </p>
         <SeedList
           items={[
-            "Up to 200 MB of conversations work, counted after unpacking. The ZIP itself may be larger if it has pictures in it. Big exports may run out of memory on phones.",
+            "Up to 200 MB of conversations work, counted after unpacking. The ZIP itself may be larger if it has pictures in it. A big export is best opened on a computer.",
             "Nothing is uploaded. You can switch off Wi-Fi after the page has loaded and it still works.",
             "Loading another export replaces the one stored before.",
           ]}
